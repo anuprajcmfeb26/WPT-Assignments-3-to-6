@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 3 – DOM Manipulation</title>
+  <style>
+    /* ===== BASE ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #333; padding: 20px; }
+
+    h1 { text-align: center; color: #2c3e50; margin-bottom: 6px; font-size: 1.6em; }
+    .subtitle { text-align: center; color: #888; font-size: 0.85em; margin-bottom: 30px; }
+
+    /* Question card */
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 28px 28px;
+      margin-bottom: 28px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .card h2 {
+      font-size: 1em;
+      color: #2980b9;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #eaf3fb;
+    }
+
+    /* Buttons */
+    button {
+      padding: 9px 22px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.88em;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.1s;
+    }
+    button:hover { transform: translateY(-1px); }
+    .btn-primary { background: #3498db; color: #fff; }
+    .btn-primary:hover { background: #2980b9; }
+    .btn-danger  { background: #e74c3c; color: #fff; margin-left: 8px; }
+    .btn-danger:hover { background: #c0392b; }
+
+    /* ===== Q1 ===== */
+    #q1-para {
+      background: #f8f9fa;
+      border-left: 4px solid #3498db;
+      padding: 14px 16px;
+      line-height: 1.7;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 16px;
+      font-size: 0.93em;
+      transition: all 0.3s;
+    }
+
+    /* ===== Q2 ===== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .form-grid label { font-size: 0.78em; color: #666; display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-grid input {
+      width: 100%; padding: 9px 11px;
+      border: 1.5px solid #ddd; border-radius: 5px;
+      font-size: 0.9em; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-grid input:focus { border-color: #3498db; }
+    #q2-output {
+      background: #eafaf1; border: 1px solid #a9dfbf;
+      border-radius: 6px; padding: 12px 14px;
+      font-size: 0.88em; line-height: 1.7;
+      display: none; margin-top: 12px;
+    }
+
+    /* ===== Q3 ===== */
+    .q3-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+    #q3-select {
+      padding: 8px 12px; border: 1.5px solid #ddd;
+      border-radius: 5px; font-size: 0.9em; outline: none; min-width: 180px;
+    }
+    #q3-msg { font-size: 0.82em; color: #e74c3c; margin-top: 6px; }
+
+    /* ===== Q4 ===== */
+    #q4-link {
+      display: inline-block; color: #2980b9;
+      text-decoration: underline; cursor: pointer;
+      font-style: italic; font-size: 0.9em; margin-bottom: 14px;
+    }
+    #q4-para {
+      background: #1a1a1a; color: #ccc;
+      padding: 16px 18px; border-radius: 6px;
+      line-height: 1.9; font-size: 0.93em;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Assignment 3 – DOM Manipulation</h1>
+<p class="subtitle">CDAC Mumbai | WPT Module</p>
+
+<!-- ============================================================
+     QUESTION 1: Change paragraph style on button click
+     ============================================================ -->
+<div class="card">
+  <h2>Que. 1 — Change paragraph style on button click</h2>
+
+  <p id="q1-para">
+    It is rightly said that being disciplined is essential in life. When a person
+    leads a disciplined life, they set an easy path to success. They will develop
+    an approach to happiness and a beautiful future ahead. Being disciplined is the
+    practice of having a scheduled daily routine which helps an individual to be
+    punctual and hard-working. An individual is taught what being disciplined means
+    from the time they are young. Even though discipline takes a lot of effort, the
+    advantages of a disciplined life make it a worthwhile endeavour.
+  </p>
+  <br />
+  <button class="btn-primary" onclick="changeStyle()">Change Style</button>
+  <button class="btn-danger" onclick="resetStyle()">Reset</button>
+</div>
+
+<!-- ============================================================
+     QUESTION 2: Form → print values on page
+     ============================================================ -->
+<div class="card">
+  <h2>Que. 2 — Form: print values on page when submitted</h2>
+
+  <div class="form-grid">
+    <div>
+      <label for="fname">First Name</label>
+      <input type="text" id="fname" placeholder="Anurag" />
+    </div>
+    <div>
+      <label for="lname">Last Name</label>
+      <input type="text" id="lname" placeholder="Kumar" />
+    </div>
+    <div>
+      <label for="contact">Contact No.</label>
+      <input type="tel" id="contact" placeholder="+91 XXXXXXXXXX" />
+    </div>
+    <div>
+      <label for="email">Email ID</label>
+      <input type="email" id="email" placeholder="you@email.com" />
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="printFormValues()">Submit</button>
+  <div id="q2-output"></div>
+</div>
+
+<!-- ============================================================
+     QUESTION 3: Remove items from dropdown
+     ============================================================ -->
+<div class="card">
+  <h2>Que. 3 — Remove items from a dropdown list</h2>
+
+  <div class="q3-row">
+    <select id="q3-select">
+      <option value="html">HTML</option>
+      <option value="css">CSS</option>
+      <option value="js">JavaScript</option>
+      <option value="python">Python</option>
+      <option value="java">Java</option>
+      <option value="cpp">C++</option>
+    </select>
+    <button class="btn-danger" onclick="removeSelected()">Remove Selected</button>
+    <button class="btn-primary" onclick="resetDropdown()">Reset List</button>
+  </div>
+  <p id="q3-msg"></p>
+</div>
+
+<!-- ============================================================
+     QUESTION 4: Highlight bold words on mouseover
+     ============================================================ -->
+<div class="card">
+  <h2>Que. 4 — Highlight bold words on mouse hover</h2>
+
+  <a id="q4-link"
+     onmouseover="highlightBold()"
+     onmouseout="removeBold()">
+    [On mouse over here bold words of the following paragraph will be highlighted]
+  </a>
+
+  <p id="q4-para">
+    <b>We</b> have just started <b>this</b> section for the users
+    (<b>beginner</b> to intermediate) who <b>want</b> to work with
+    <b>various</b> JavaScript <b>problems</b> and write scripts online to
+    <b>test</b> their JavaScript <b>skill</b>.
+  </p>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+
+  /* -------------------------------------------------------
+     Q1: Change paragraph font, size, colour on button click
+  ------------------------------------------------------- */
+  function changeStyle() {
+    const para = document.getElementById('q1-para');
+    para.style.fontFamily  = 'Georgia, serif';
+    para.style.fontSize    = '1.05em';
+    para.style.color       = '#1a5276';
+    para.style.fontWeight  = 'bold';
+    para.style.background  = '#d6eaf8';
+    para.style.borderColor = '#1a5276';
+  }
+
+  function resetStyle() {
+    const para = document.getElementById('q1-para');
+    para.removeAttribute('style');
+  }
+
+  /* -------------------------------------------------------
+     Q2: Print form values on the page
+  ------------------------------------------------------- */
+  function printFormValues() {
+    const fname   = document.getElementById('fname').value.trim();
+    const lname   = document.getElementById('lname').value.trim();
+    const contact = document.getElementById('contact').value.trim();
+    const email   = document.getElementById('email').value.trim();
+
+    if (!fname || !lname || !contact || !email) {
+      alert('Please fill all fields before submitting.');
+      return;
+    }
+
+    const out = document.getElementById('q2-output');
+    out.style.display = 'block';
+    out.innerHTML = `
+      <strong>Form Values:</strong><br/>
+      First Name : <strong>${fname}</strong><br/>
+      Last Name  : <strong>${lname}</strong><br/>
+      Contact No.: <strong>${contact}</strong><br/>
+      Email ID   : <strong>${email}</strong>
+    `;
+  }
+
+  /* -------------------------------------------------------
+     Q3: Remove selected item from dropdown
+  ------------------------------------------------------- */
+  const originalOptions = [
+    { value: 'html',   text: 'HTML' },
+    { value: 'css',    text: 'CSS' },
+    { value: 'js',     text: 'JavaScript' },
+    { value: 'python', text: 'Python' },
+    { value: 'java',   text: 'Java' },
+    { value: 'cpp',    text: 'C++' },
+  ];
+
+  function removeSelected() {
+    const sel = document.getElementById('q3-select');
+    const msg = document.getElementById('q3-msg');
+    if (sel.options.length === 0) {
+      msg.textContent = '⚠️ Dropdown is already empty!';
+      return;
+    }
+    const removed = sel.options[sel.selectedIndex].text;
+    sel.remove(sel.selectedIndex);
+    msg.textContent = `✅ "${removed}" removed. Options left: ${sel.options.length}`;
+  }
+
+  function resetDropdown() {
+    const sel = document.getElementById('q3-select');
+    sel.innerHTML = '';
+    originalOptions.forEach(opt => {
+      const o = document.createElement('option');
+      o.value = opt.value;
+      o.textContent = opt.text;
+      sel.appendChild(o);
+    });
+    document.getElementById('q3-msg').textContent = '✅ Dropdown reset!';
+  }
+
+  /* -------------------------------------------------------
+     Q4: Highlight bold words on mouseover link
+  ------------------------------------------------------- */
+  function highlightBold() {
+    const bolds = document.querySelectorAll('#q4-para b');
+    bolds.forEach(b => {
+      b.style.color = '#27ae60';
+    });
+  }
+
+  function removeBold() {
+    const bolds = document.querySelectorAll('#q4-para b');
+    bolds.forEach(b => {
+      b.style.color = '';
+    });
+  }
+
+</script>
+</body>
+</html>

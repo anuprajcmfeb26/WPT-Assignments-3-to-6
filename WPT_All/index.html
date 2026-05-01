@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CDAC Mumbai – WPT Assignments 3-6</title>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family:'Segoe UI', sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      min-height:100vh;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding: 40px 20px;
+    }
+    .badge { background:#e74c3c; color:#fff; padding:5px 16px; border-radius:20px; font-size:0.72em; letter-spacing:2px; text-transform:uppercase; margin-bottom:16px; }
+    h1 { font-size:2em; font-weight:300; letter-spacing:3px; margin-bottom:6px; text-align:center; }
+    h1 span { color:#3498db; font-weight:700; }
+    .subtitle { color:#666; font-size:0.88em; margin-bottom:44px; text-align:center; }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; width:100%; max-width:1000px; }
+
+    .card { background:#111; border:1px solid #222; border-radius:14px; padding:28px 22px; text-decoration:none; color:inherit; display:block; transition:transform 0.2s, border-color 0.2s; }
+    .card:hover { transform:translateY(-6px); border-color:#3498db; }
+
+    .card .emoji { font-size:2.4em; margin-bottom:12px; }
+    .card .anum { font-size:0.7em; color:#3498db; text-transform:uppercase; letter-spacing:2px; margin-bottom:6px; }
+    .card h3 { font-size:1em; font-weight:600; margin-bottom:8px; }
+    .card p { font-size:0.78em; color:#555; line-height:1.55; }
+
+    .sub-links { margin-top:10px; display:flex; flex-direction:column; gap:5px; }
+    .sub-links a { font-size:0.78em; color:#3498db; text-decoration:none; padding:4px 10px; background:#1a1a1a; border-radius:5px; }
+    .sub-links a:hover { background:#1e3a5f; }
+
+    footer { margin-top:50px; color:#333; font-size:0.78em; text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="badge">CDAC Mumbai — WPT Module</div>
+  <h1>Assignments <span>3 → 6</span></h1>
+  <p class="subtitle">Click any card to open that assignment</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="emoji">🖱️</div>
+      <div class="anum">Assignment 3</div>
+      <h3>DOM Manipulation</h3>
+      <p>Q1 Change paragraph style, Q2 Form values, Q3 Remove dropdown items, Q4 Highlight bold words on hover</p>
+      <div class="sub-links">
+        <a href="Assignment3/index.html">▶ Open Assignment 3</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🔄</div>
+      <div class="anum">Assignment 4</div>
+      <h3>Callback Functions</h3>
+      <p>Ex1 toUpperCase callback, Ex2 forEachElement, Ex3 fetchData with delay, Ex4 error handling, Ex5 chained callbacks</p>
+      <div class="sub-links">
+        <a href="Assignment4_Callbacks/index.html">▶ Open Assignment 4</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌦️</div>
+      <div class="anum">Assignment 5</div>
+      <h3>API – Weather App</h3>
+      <p>Live weather using Open-Meteo API. async/await, DOM manipulation, error handling, loader, search history</p>
+      <div class="sub-links">
+        <a href="Assignment5_API/index.html">▶ Open Weather App</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📜</div>
+      <div class="anum">Assignment 6</div>
+      <h3>JavaScript Concepts</h3>
+      <p>Section 1: 15 JS questions. Section 2: Full Budget Tracker (let/const, closures, promises, async/await, map/filter/reduce)</p>
+      <div class="sub-links">
+        <a href="Assignment6_JS/section1.html">▶ Section 1 – Q1 to Q15</a>
+        <a href="Assignment6_JS/section2_budget_tracker.html">▶ Section 2 – Budget Tracker</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>HTML5 + CSS3 + Vanilla JavaScript &nbsp;|&nbsp; WPT Assignments 3–6 &nbsp;|&nbsp; CDAC Mumbai</footer>
+</body>
+</html>

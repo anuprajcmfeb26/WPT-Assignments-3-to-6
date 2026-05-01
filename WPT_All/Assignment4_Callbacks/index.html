@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 4 – Callback Functions</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #1e1e2e; color: #cdd6f4; padding: 20px; }
+
+    h1 { text-align: center; color: #cba6f7; margin-bottom: 6px; font-size: 1.6em; }
+    .subtitle { text-align: center; color: #6c7086; font-size: 0.85em; margin-bottom: 30px; }
+
+    .card {
+      background: #313244;
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      border: 1px solid #45475a;
+    }
+
+    .card h2 { color: #89b4fa; font-size: 0.95em; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid #45475a; }
+
+    button {
+      padding: 8px 20px; border: none; border-radius: 5px;
+      cursor: pointer; font-size: 0.85em; font-weight: 600;
+      background: #89b4fa; color: #1e1e2e;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 10px;
+    }
+    button:hover { background: #74c7ec; transform: translateY(-1px); }
+
+    input[type="text"] {
+      padding: 8px 12px; border: 1.5px solid #45475a;
+      border-radius: 5px; background: #1e1e2e; color: #cdd6f4;
+      font-size: 0.9em; outline: none; margin-right: 8px;
+      transition: border-color 0.2s; width: 220px;
+    }
+    input[type="text"]:focus { border-color: #89b4fa; }
+
+    /* Output console box */
+    .output-box {
+      background: #1e1e2e;
+      border: 1px solid #45475a;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-top: 14px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85em;
+      min-height: 50px;
+      color: #a6e3a1;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .label { font-size: 0.82em; color: #6c7086; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+<h1>Assignment 4 – Callback Functions</h1>
+<p class="subtitle">CDAC Mumbai | WPT Module</p>
+
+<!-- ===== EXERCISE 1 ===== -->
+<div class="card">
+  <h2>Exercise 1 — processData with toUpperCase callback</h2>
+  <p class="label">Enter any string, the callback will convert it to uppercase:</p>
+  <input type="text" id="ex1-input" placeholder="e.g. hello world" />
+  <button onclick="runEx1()">Run</button>
+  <div class="output-box" id="ex1-out">Output will appear here…</div>
+</div>
+
+<!-- ===== EXERCISE 2 ===== -->
+<div class="card">
+  <h2>Exercise 2 — forEachElement: multiply each array element by 2</h2>
+  <p class="label">Array used: [3, 7, 12, 5, 20]</p>
+  <button onclick="runEx2()">Run forEachElement</button>
+  <div class="output-box" id="ex2-out">Output will appear here…</div>
+</div>
+
+<!-- ===== EXERCISE 3 ===== -->
+<div class="card">
+  <h2>Exercise 3 — fetchData: simulate network request with setTimeout</h2>
+  <p class="label">Simulates a 2-second network delay, then calls callback with response:</p>
+  <button onclick="runEx3()">Fetch Data (2s delay)</button>
+  <div class="output-box" id="ex3-out">Waiting…</div>
+</div>
+
+<!-- ===== EXERCISE 4 ===== -->
+<div class="card">
+  <h2>Exercise 4 — fetchData with error handling</h2>
+  <p class="label">Toggle success / error to test error handling in the callback:</p>
+  <button onclick="runEx4(false)">Fetch (Success)</button>
+  <button onclick="runEx4(true)" style="background:#f38ba8; margin-left:8px;">Fetch (Simulate Error)</button>
+  <div class="output-box" id="ex4-out">Waiting…</div>
+</div>
+
+<!-- ===== EXERCISE 5 ===== -->
+<div class="card">
+  <h2>Exercise 5 — Chained callbacks: fetchData → processData</h2>
+  <p class="label">First fetches data (1.5s), then processes it (1s more), then logs result:</p>
+  <button onclick="runEx5()">Run Chain</button>
+  <div class="output-box" id="ex5-out">Waiting…</div>
+</div>
+
+<script>
+/* =======================================================
+   EXERCISE 1
+   processData(string, callback) — callback converts to uppercase
+======================================================= */
+
+// Callback function
+function toUpperCase(str) {
+  return str.toUpperCase();
+}
+
+// Higher-order function that accepts a string and a callback
+function processData(str, callback) {
+  return callback(str);
+}
+
+function runEx1() {
+  const input = document.getElementById('ex1-input').value || 'hello world';
+  const result = processData(input, toUpperCase);
+  const out = document.getElementById('ex1-out');
+  out.textContent =
+    `Input   : "${input}"\n` +
+    `Callback: toUpperCase\n` +
+    `Result  : "${result}"`;
+}
+
+/* =======================================================
+   EXERCISE 2
+   forEachElement(array, callback) — apply callback to each element
+======================================================= */
+
+function forEachElement(arr, callback) {
+  arr.forEach((element, index) => {
+    callback(element, index);
+  });
+}
+
+function runEx2() {
+  const arr = [3, 7, 12, 5, 20];
+  const out = document.getElementById('ex2-out');
+  let log = `Original Array: [${arr}]\n`;
+  log += `Applying callback (element × 2):\n\n`;
+
+  // Anonymous function as callback — multiplies each element by 2
+  forEachElement(arr, function(element, index) {
+    const doubled = element * 2;
+    log += `  Index ${index}: ${element} × 2 = ${doubled}\n`;
+  });
+
+  out.textContent = log;
+}
+
+/* =======================================================
+   EXERCISE 3
+   fetchData(url, callback) — simulate network with setTimeout
+======================================================= */
+
+function fetchData(url, callback) {
+  setTimeout(function() {
+    const response = `Response from "${url}": { status: 200, data: "Hello from server!" }`;
+    callback(response);
+  }, 2000);
+}
+
+function runEx3() {
+  const out = document.getElementById('ex3-out');
+  out.textContent = '⏳ Fetching data... please wait 2 seconds';
+
+  fetchData('https://api.example.com/data', function(response) {
+    out.textContent = `✅ Data received!\n\n${response}`;
+  });
+}
+
+/* =======================================================
+   EXERCISE 4
+   fetchData with error handling — callback(error, response)
+======================================================= */
+
+function fetchDataWithError(url, shouldError, callback) {
+  setTimeout(function() {
+    if (shouldError) {
+      // Error case
+      callback('❌ Network Error: Could not reach server.', null);
+    } else {
+      // Success case
+      const response = `Response from "${url}": { status: 200, data: "Success!" }`;
+      callback(null, response);
+    }
+  }, 1500);
+}
+
+function runEx4(shouldError) {
+  const out = document.getElementById('ex4-out');
+  out.textContent = '⏳ Fetching... (1.5s delay)';
+
+  fetchDataWithError('https://api.example.com/user', shouldError, function(error, response) {
+    if (error) {
+      // Handle error gracefully
+      out.textContent = `Error occurred:\n${error}`;
+      out.style.color = '#f38ba8';
+    } else {
+      out.style.color = '#a6e3a1';
+      out.textContent = `✅ Success!\n\n${response}`;
+    }
+  });
+}
+
+/* =======================================================
+   EXERCISE 5
+   Chained callbacks: fetchData → processData
+======================================================= */
+
+function fetchDataChain(url, callback) {
+  setTimeout(function() {
+    const rawData = `RAW: { user: "Anurag", score: 88, level: "beginner" }`;
+    callback(null, rawData);   // null = no error
+  }, 1500);
+}
+
+function processDataChain(data, callback) {
+  setTimeout(function() {
+    // Modify the data: convert to uppercase + add a processed tag
+    const processed = data.toUpperCase().replace('RAW:', 'PROCESSED:');
+    callback(null, processed);
+  }, 1000);
+}
+
+function runEx5() {
+  const out = document.getElementById('ex5-out');
+  out.style.color = '#a6e3a1';
+  out.textContent = '⏳ Step 1: Fetching data... (1.5s)';
+
+  // Step 1: Fetch
+  fetchDataChain('https://api.example.com/chained', function(err, rawData) {
+    if (err) { out.textContent = `Fetch Error: ${err}`; return; }
+
+    out.textContent = `✅ Step 1 done — data fetched:\n${rawData}\n\n⏳ Step 2: Processing... (1s more)`;
+
+    // Step 2: Process (nested callback — chained)
+    processDataChain(rawData, function(err2, processed) {
+      if (err2) { out.textContent = `Process Error: ${err2}`; return; }
+
+      out.textContent =
+        `✅ Step 1 — Fetched:\n${rawData}\n\n` +
+        `✅ Step 2 — Processed:\n${processed}\n\n` +
+        `🎉 Chain complete!`;
+    });
+  });
+}
+</script>
+</body>
+</html>

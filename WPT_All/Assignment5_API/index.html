@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App – Assignment 5</title>
+
+  <!-- Bootstrap CDN (as recommended in assignment) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+  />
+
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-dark">
+    <div class="container">
+      <span class="navbar-brand fw-bold fs-4">🌦️ Weather Finder</span>
+      <span class="text-secondary small">CDAC Mumbai – WPT Assignment 5</span>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTAINER ===== -->
+  <div class="container main-container">
+
+    <h1 class="page-title">Live Weather Search</h1>
+    <p class="page-sub">Enter a city name to get real-time weather data</p>
+
+    <!-- Search Bar -->
+    <div class="search-wrapper">
+      <input
+        type="text"
+        id="cityInput"
+        class="form-control search-input"
+        placeholder="e.g. Mumbai, London, New York…"
+        autocomplete="off"
+      />
+      <button id="searchBtn" class="btn btn-search" onclick="searchWeather()">
+        Search
+      </button>
+    </div>
+
+    <!-- Quick city buttons -->
+    <div class="quick-btns" id="quickBtns">
+      <span class="quick-label">Quick:</span>
+      <button class="btn btn-quick" onclick="quickSearch('Mumbai')">Mumbai</button>
+      <button class="btn btn-quick" onclick="quickSearch('Delhi')">Delhi</button>
+      <button class="btn btn-quick" onclick="quickSearch('London')">London</button>
+      <button class="btn btn-quick" onclick="quickSearch('Tokyo')">Tokyo</button>
+      <button class="btn btn-quick" onclick="quickSearch('New York')">New York</button>
+    </div>
+
+    <!-- ===== LOADER ===== -->
+    <div id="loader" class="loader-wrap d-none">
+      <div class="spinner-border text-warning" role="status"></div>
+      <p class="loader-text">Fetching weather data…</p>
+    </div>
+
+    <!-- ===== ERROR MESSAGE ===== -->
+    <div id="errorBox" class="error-box d-none">
+      <span id="errorMsg"></span>
+    </div>
+
+    <!-- ===== WEATHER RESULT CARD ===== -->
+    <div id="weatherCard" class="weather-card d-none">
+
+      <div class="wc-header">
+        <div>
+          <h2 class="wc-city" id="wc-city">—</h2>
+          <p class="wc-country" id="wc-country">—</p>
+        </div>
+        <div class="wc-icon-wrap">
+          <img id="wc-icon" src="" alt="weather icon" />
+        </div>
+      </div>
+
+      <div class="wc-temp-row">
+        <span class="wc-temp" id="wc-temp">—</span>
+        <span class="wc-desc" id="wc-desc">—</span>
+      </div>
+
+      <div class="row g-3 wc-details mt-1">
+        <div class="col-6 col-md-3">
+          <div class="detail-box">
+            <div class="detail-icon">💧</div>
+            <div class="detail-val" id="wc-humidity">—</div>
+            <div class="detail-label">Humidity</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="detail-box">
+            <div class="detail-icon">🌬️</div>
+            <div class="detail-val" id="wc-wind">—</div>
+            <div class="detail-label">Wind Speed</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="detail-box">
+            <div class="detail-icon">👁️</div>
+            <div class="detail-val" id="wc-visibility">—</div>
+            <div class="detail-label">Visibility</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="detail-box">
+            <div class="detail-icon">🌡️</div>
+            <div class="detail-val" id="wc-feels">—</div>
+            <div class="detail-label">Feels Like</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="wc-updated" id="wc-updated">—</p>
+    </div>
+
+    <!-- ===== SEARCH HISTORY ===== -->
+    <div id="historySection" class="history-section d-none">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="history-title">🕐 Recent Searches</h6>
+        <button class="btn btn-sm btn-clear" onclick="clearHistory()">Clear</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </div>
+
+  </div><!-- /container -->
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+
+  <!-- Enter key support -->
+  <script>
+    document.getElementById('cityInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') searchWeather();
+    });
+  </script>
+
+</body>
+</html>
